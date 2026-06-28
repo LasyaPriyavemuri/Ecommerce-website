@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>🛒 Shopping Cart</h1>
+
+<div id="cartItems"></div>
+
+<h2 id="total"></h2>
+
+<a href="checkout.html">
+    <button class="checkoutBtn">
+        Proceed to Checkout
+    </button>
+</a>
+
+<br><br>
+
+<a href="index.html">
+    <button class="cartBtn">Continue Shopping</button>
+</a>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart(){
+
+    let output = "";
+    let total = 0;
+
+    cart.forEach((product,index)=>{
+
+        total += product.price;
+
+        output += `
+        <div class="product-card">
+
+            <img src="${product.image}">
+
+            <h2>${product.name}</h2>
+
+            <h3>₹${product.price}</h3>
+
+            <button onclick="removeItem(${index})">
+                Remove
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("cartItems").innerHTML = output;
+
+    document.getElementById("total").innerHTML =
+        "Grand Total : ₹" + total;
+
+}
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    displayCart();
+
+}
+
+function checkout(){
+
+    if(cart.length==0){
+
+        alert("Your cart is empty!");
+
+        return;
+
+    }
+
+    alert("Order Placed Successfully 🎉");
+
+    localStorage.removeItem("cart");
+
+    location.reload();
+
+}
+
+displayCart();
+
+</script>
+
+</body>
+
+</html>
